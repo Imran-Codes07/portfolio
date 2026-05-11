@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg-base: #FAFBFD;
+  --color-bg-elev: #FFFFFF;
+  --color-text-primary: #0A1929;
+  --color-text-muted: #5B6573;
+  --color-accent: #0055FF;
+  --color-accent-deep: #001E5C;
+  --color-accent-soft: #66B2FF;
+  --color-border-subtle: rgba(10, 25, 41, 0.06);
+
+  --text-display: clamp(3rem, 10vw, 8rem);
+  --text-display--line-height: 0.95;
+  --text-display--font-weight: 400;
+
+  --text-hero: clamp(2.5rem, 7vw, 5.5rem);
+  --text-hero--line-height: 1;
+
+  --text-section: clamp(1.75rem, 4vw, 3rem);
+  --text-section--line-height: 1.1;
+
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--letter-spacing: 0.12em;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --section-y: clamp(3rem, 10vw, 8rem);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 8px 32px rgba(10, 25, 41, 0.08);
+  --glass-shadow-deep: 0 16px 48px rgba(10, 25, 41, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@utility font-display-italic {
+  font-family: var(--font-display-italic), "Instrument Serif", ui-serif, Georgia, serif;
+  font-style: italic;
+}
+
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+@utility section-pad {
+  padding-block: var(--section-y);
+}
+
+@utility animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+@utility scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility colon-blink {
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01s !important;
+    scroll-behavior: auto !important;
+  }
+  .page-intro {
+    display: none !important;
+  }
+}
+
+html {
+  color-scheme: light;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 25, 41, 0.18) transparent;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 15% 20%, rgba(0, 85, 255, 0.08), transparent 50%),
+    radial-gradient(500px circle at 85% 80%, rgba(102, 178, 255, 0.06), transparent 50%);
+  filter: blur(40px);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg-elev);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(10, 25, 41, 0.18);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
 }
