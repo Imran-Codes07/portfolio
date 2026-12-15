@@ -1,166 +1,69 @@
-// TODO: Replace placeholder social URLs (LinkedIn, GitHub, Resume) before going live.
-import { type ComponentType } from "react";
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+"use client";
 
-type IconComp = ComponentType<{ size?: number | string; className?: string }>;
+import Link from "next/link";
+import { useReducedMotion } from "motion/react";
+import { PROFILE } from "../data";
 
-const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Updater.sk", href: "#updater" },
-  { label: "Placefy", href: "#placefy" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
-];
-
-const EXTERNAL_LINKS: {
-  label: string;
-  href: string;
-  Icon: IconComp;
-  external?: boolean;
-}[] = [
-  {
-    label: "Email",
-    href: "mailto:muhammadimranf23@nutech.edu.pk",
-    Icon: Mail,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    Icon: LinkedinIcon,
-    external: true,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/",
-    Icon: GithubIcon,
-    external: true,
-  },
-  // TODO: link to hosted PDF resume
-  { label: "Resume", href: "#", Icon: FileText },
-];
-
-const BUILT_WITH = [
-  "Next.js 16",
-  "Tailwind v4",
-  "Motion",
-  "Lenis",
-  "Vercel",
-  "Antigravity",
-];
+const LETTERS = "IMRAN".split("");
 
 export default function Footer() {
+  const reduce = useReducedMotion();
   return (
-    <footer className="relative w-full overflow-hidden border-t border-border-subtle bg-bg-elev/40 backdrop-blur-sm">
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <span className="font-mono text-2xl font-medium text-accent">
-              MI
-            </span>
-            <p className="font-display-italic text-3xl text-text-primary">
-              Muhammad Imran
-            </p>
-            <p className="font-sans text-sm text-text-muted">
-              AI/ML developer and full-stack engineer.
-            </p>
-            <div className="mt-auto flex items-center gap-2 pt-4">
-              <span className="relative inline-block h-1.5 w-1.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="absolute inset-0 rounded-full bg-emerald-500" />
-              </span>
-              <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-                AVAILABLE FOR WORK
-              </span>
-            </div>
-          </div>
-
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-col gap-2 lg:col-span-3"
-          >
-            <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-              NAVIGATE
-            </span>
-            <ul className="mt-2 flex flex-col gap-2">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="font-sans text-sm text-text-primary transition-colors hover:text-accent"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex flex-col gap-2 lg:col-span-4">
-            <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-              ELSEWHERE
-            </span>
-            <ul className="mt-2 flex flex-col gap-3">
-              {EXTERNAL_LINKS.map((l) => (
-                <li key={l.label}>
-                  <a
-                    href={l.href}
-                    target={l.external ? "_blank" : undefined}
-                    rel={l.external ? "noopener noreferrer" : undefined}
-                    className="group flex items-center justify-between gap-3"
-                  >
-                    <span className="flex items-center gap-2.5 font-sans text-sm text-text-primary transition-colors group-hover:text-accent">
-                      <l.Icon
-                        size={18}
-                        aria-hidden
-                        className="text-text-muted transition-colors group-hover:text-accent"
-                      />
-                      {l.label}
-                    </span>
-                    <ArrowUpRight
-                      size={14}
-                      aria-hidden
-                      className="text-text-muted transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                    />
-                  </a>
-                </li>
+    <footer className="overflow-hidden border-t border-rule bg-deep">
+      <div className="wrap grid gap-12 pt-16 pb-10 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="label text-ink-3">Get in touch</p>
+          <a href={`mailto:${PROFILE.emails[0]}`} className="link-u mt-3 inline-block text-2xl tracking-tight uppercase md:text-3xl">
+            {PROFILE.emails[0]}
+          </a>
+          <p className="mt-3 text-sm text-ink-2">Working worldwide from Islamabad, PKT (UTC+5).</p>
+        </div>
+        <nav aria-label="Footer" className="grid grid-cols-3 gap-6 text-sm md:col-span-6 md:col-start-7">
+          <div>
+            <p className="label text-ink-3">Site</p>
+            <ul className="mt-3 space-y-2">
+              {[["/", "Home"], ["/work", "Work"], ["/about", "About"], ["/contact", "Contact"]].map(([h, l]) => (
+                <li key={h}><Link href={h} className="link-u text-ink-2 hover:text-ink">{l}</Link></li>
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-8">
-          <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-            © 2026 MUHAMMAD IMRAN
-          </span>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-              BUILT WITH
-            </span>
-            {BUILT_WITH.map((b) => (
-              <span
-                key={b}
-                className="rounded-md border border-border-subtle bg-bg-base/60 px-2 py-0.5 font-mono text-xs text-text-primary"
-              >
-                {b}
-              </span>
-            ))}
+          <div>
+            <p className="label text-ink-3">Contact</p>
+            <ul className="mt-3 space-y-2">
+              {PROFILE.emails.map((e) => (
+                <li key={e} className="truncate"><a href={`mailto:${e}`} className="link-u text-ink-2 hover:text-ink">{e.split("@")[0]}@…</a></li>
+              ))}
+              <li><a href={PROFILE.resume} target="_blank" rel="noopener" className="link-u text-ink-2 hover:text-ink">Resume ↗</a></li>
+            </ul>
           </div>
-        </div>
+          <div>
+            <p className="label text-ink-3">Elsewhere</p>
+            <ul className="mt-3 space-y-2">
+              <li><a href={PROFILE.linkedin} target="_blank" rel="noopener" className="link-u text-ink-2 hover:text-ink">LinkedIn ↗</a></li>
+              <li><a href={PROFILE.github} target="_blank" rel="noopener" className="link-u text-ink-2 hover:text-ink">GitHub ↗</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
 
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-0 translate-y-1/2 text-center font-display-italic leading-none text-text-muted"
-        style={{
-          fontSize: "clamp(6rem, 18vw, 16rem)",
-          opacity: 0.08,
-        }}
-      >
-        muhammad imran
-      </span>
+      <div className="wrap">
+        <p className="label text-right text-ink-3">Point at the letters</p>
+        <div aria-label="Imran" role="img" className="flex select-none justify-between pb-4 leading-[0.8]">
+          {LETTERS.map((l, i) => (
+            <span
+              key={i}
+              aria-hidden
+              className={`display inline-block cursor-default text-[24vw] font-light text-transparent transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] [-webkit-text-stroke:1px_rgba(238,243,251,0.28)] hover:text-accent hover:[-webkit-text-stroke:1px_#66b2ff] md:text-[21vw] ${reduce ? "" : "hover:-translate-y-[8%]"}`}
+            >
+              {l}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap justify-between gap-2 border-t border-rule py-5 font-mono text-[11px] text-ink-3">
+          <p>© {new Date().getFullYear()} Muhammad Imran</p>
+          <p>Built with Next.js, Tailwind and Motion</p>
+        </div>
+      </div>
     </footer>
   );
 }
