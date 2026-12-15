@@ -1,41 +1,44 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Warm paper and ink, one signal colour, and three
-  status colours that mean something (live, building, archived).
-  See DESIGN.md for the reasoning.
+  Palette: the site's original colours, used with restraint.
+  Navy ink on a cool white, one blue for anything you can act on, deep navy
+  for the few dark panels. No gradients, no glass, no glow.
 */
 @theme inline {
-  --color-paper: #f4f1ea;
-  --color-paper-2: #fbf9f4;
-  --color-ink: #16150f;
-  --color-ink-2: #57534a;
-  --color-ink-3: #8a857a;
-  --color-rule: rgba(22, 21, 15, 0.13);
-  --color-rule-strong: rgba(22, 21, 15, 0.28);
-  --color-signal: #c2410c;
-  --color-signal-soft: #fde4d4;
+  --color-paper: #fafbfd;
+  --color-paper-2: #ffffff;
+  --color-ink: #0a1929;
+  --color-ink-2: #5b6573;
+  --color-ink-3: #8a94a3;
+  --color-rule: rgba(10, 25, 41, 0.08);
+  --color-rule-strong: rgba(10, 25, 41, 0.18);
 
-  --color-console: #12120f;
-  --color-console-2: #1b1b17;
-  --color-console-ink: #ebe7dc;
-  --color-console-dim: #8f8a7d;
-  --color-console-rule: rgba(235, 231, 220, 0.1);
+  --color-signal: #0055ff;
+  --color-signal-hover: #0047d6;
+  --color-signal-soft: #e8efff;
+
+  --color-console: #001e5c;
+  --color-console-2: #0b2a6e;
+  --color-console-ink: #eaf1ff;
+  --color-console-dim: #9db0d4;
+  --color-console-rule: rgba(234, 241, 255, 0.12);
+  --color-sky: #66b2ff;
 
   --color-live: #15803d;
   --color-live-bright: #4ade80;
   --color-build: #b45309;
   --color-build-bright: #fbbf24;
-  --color-archive: #78716c;
+  --color-archive: #8a94a3;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-serif-display);
 
-  --text-mega: clamp(3rem, 8.4vw, 7.75rem);
-  --text-mega--line-height: 0.92;
-  --text-title: clamp(2.25rem, 5vw, 4.25rem);
-  --text-title--line-height: 1;
+  --text-mega: clamp(2.9rem, 6.6vw, 6rem);
+  --text-mega--line-height: 0.95;
+  --text-title: clamp(2.25rem, 4.6vw, 3.75rem);
+  --text-title--line-height: 1.02;
   --text-label: 0.75rem;
   --text-label--letter-spacing: 0.08em;
 }
@@ -46,8 +49,8 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 25, 41, 0.2) transparent;
 }
 
 body {
@@ -58,34 +61,20 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Faint engineering-paper grid behind everything. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(22, 21, 15, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 21, 15, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
-}
-
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-signal);
+  color: #fff;
 }
 
 *:focus-visible {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 @utility wrap {
   width: 100%;
-  max-width: 76rem;
+  max-width: 74rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -108,7 +97,6 @@ body::before {
   }
 }
 
-/* Status dot: a solid core with a soft ring that breathes when live. */
 @utility dot {
   position: relative;
   display: inline-block;
@@ -119,29 +107,40 @@ body::before {
 }
 
 .dot-live {
-  background: var(--color-live-bright);
+  background: var(--color-live);
 }
 .dot-live::after {
   content: "";
   position: absolute;
   inset: -3px;
   border-radius: 9999px;
-  border: 1px solid var(--color-live-bright);
+  border: 1px solid var(--color-live);
   animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 .dot-beta {
-  background: var(--color-live-bright);
-  opacity: 0.75;
+  background: var(--color-live);
+  opacity: 0.7;
 }
 .dot-building {
-  background: var(--color-build-bright);
+  background: var(--color-build);
 }
 .dot-done {
-  background: transparent;
   border: 1.5px solid currentColor;
 }
 .dot-archived {
   background: var(--color-archive);
+}
+
+/* On dark panels the status colours need more light. */
+.on-dark .dot-live,
+.on-dark .dot-beta {
+  background: var(--color-live-bright);
+}
+.on-dark .dot-live::after {
+  border-color: var(--color-live-bright);
+}
+.on-dark .dot-building {
+  background: var(--color-build-bright);
 }
 
 @keyframes ping {
@@ -156,26 +155,6 @@ body::before {
   }
 }
 
-@keyframes caret {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-.caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.05em;
-  vertical-align: -0.15em;
-  background: currentColor;
-  animation: caret 1.1s steps(1) infinite;
-}
-
-/* A packet travelling along the Updater pipeline. */
 @keyframes travel {
   from {
     left: 0%;
@@ -191,21 +170,19 @@ body::before {
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 9999px;
-  background: var(--color-signal);
-  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.15);
+  background: var(--color-sky);
+  box-shadow: 0 0 0 4px rgba(102, 178, 255, 0.18);
   animation: travel 6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
   .packet {
     display: none;

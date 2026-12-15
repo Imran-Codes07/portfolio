@@ -1,23 +1,19 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 const MIGRATIONS = Array.from({ length: 21 }, (_, i) => String(i + 8).padStart(4, "0"));
 
-/** 21 migrations, 0008 to 0028, each ticking over to "merged" as the section scrolls in. */
+/** 21 migrations, 0008 to 0028, each ticking over to "merged" when the tab opens. */
 export default function MigrationLedger() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduce = useReducedMotion();
-  const on = inView || reduce;
 
   return (
-    <div ref={ref} className="mt-7">
+    <div className="mt-7">
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-mono text-xs text-ink-2">RLS migrations</p>
         <p className="font-mono text-xs">
-          <span className="text-live">21 / 21 merged</span>
+          <span className="text-signal">21 / 21 merged</span>
           <span className="text-ink-3"> · 30+ tables</span>
         </p>
       </div>
@@ -26,10 +22,10 @@ export default function MigrationLedger() {
           <li key={m} className="relative h-7 overflow-hidden rounded-[2px] bg-rule" title={`migration ${m}`}>
             <motion.span
               aria-hidden
-              className="absolute inset-0 origin-bottom bg-live"
+              className="absolute inset-0 origin-bottom bg-signal"
               initial={reduce ? false : { scaleY: 0 }}
-              animate={on ? { scaleY: 1 } : { scaleY: 0 }}
-              transition={{ delay: i * 0.06, duration: 0.35, ease: "easeOut" }}
+              animate={{ scaleY: 1 }}
+              transition={{ delay: 0.3 + i * 0.05, duration: 0.35, ease: "easeOut" }}
             />
           </li>
         ))}

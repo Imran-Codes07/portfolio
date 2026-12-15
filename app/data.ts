@@ -24,20 +24,6 @@ export const STATUS_LABEL: Record<Status, string> = {
   archived: "archived",
 };
 
-export const SYSTEMS: {
-  id: string;
-  status: Status;
-  note: string;
-  href?: string;
-}[] = [
-  { id: "placefy", status: "beta", note: "iOS + web · lead developer", href: "#placefy" },
-  { id: "updater.sk", status: "live", note: "$0.026 per AI article", href: "#updater" },
-  { id: "voice-agent", status: "done", note: "+60% throughput in 2 weeks", href: "#index" },
-  { id: "autosense-pk", status: "building", note: "FYP · OBD-II + RAG", href: "#index" },
-  { id: "quant-safety", status: "done", note: "LLM safety · 10 languages", href: "#index" },
-  { id: "servemind", status: "archived", note: "MLOps platform · founder", href: "#index" },
-];
-
 export const PROOF = [
   { value: "30+", label: "Supabase tables locked down in 21 audited migrations" },
   { value: "$0.026", label: "to write and file one Slovak news article with AI" },
@@ -85,8 +71,11 @@ export const UPDATER = {
   stack: ["Next.js", "TypeScript", "Tailwind", "Supabase", "PostgreSQL", "n8n", "Claude API", "Gemini", "Vercel"],
 };
 
+export type Category = "Client work" | "Research" | "Projects";
+
 export type IndexItem = {
   name: string;
+  category: Category;
   kind: string;
   body: string;
   tags: string[];
@@ -97,6 +86,7 @@ export type IndexItem = {
 export const INDEX: IndexItem[] = [
   {
     name: "AutoSense PK",
+    category: "Projects",
     kind: "Final year project",
     body: "OBD-II diagnostics and workshop management for Pakistani workshops: an Android app reads live telemetry and fault codes, and a RAG assistant explains each fault in English or Urdu with its sources. Team of four.",
     tags: ["Android", "OBD-II", "PostgreSQL", "RAG", "Urdu NLP"],
@@ -104,6 +94,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Model Kombat",
+    category: "Research",
     kind: "AI competition, NaSCon'26",
     body: "Trained a Street Fighter II agent in Keras on scripted sparring and human play data, built to fight with all 12 characters from either side.",
     tags: ["Keras", "Behavior cloning", "Game AI"],
@@ -112,6 +103,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Quantization and multilingual safety",
+    category: "Research",
     kind: "Research, with Inshal Adil",
     body: "Measured how quantizing Qwen2.5-3B-Instruct changes its jailbreak resistance across 10 languages from MultiJail, judged by Llama Guard 3. Built a resumable Colab harness with attack-success scoring and Cohen's kappa checks on the judge.",
     tags: ["Qwen2.5", "Llama Guard 3", "MultiJail", "Colab"],
@@ -119,6 +111,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Servemind · Felix AI",
+    category: "Client work",
     kind: "Founder & MLOps engineer",
     body: "Led a five-person team on a platform where developers upload a model and get hosting, scaling, an API and a web UI, plus a marketplace to try and rate models. Owned technical sign-off; audited the inference container and caught a warm-up race and a missing health check.",
     tags: ["MLOps", "Docker", "Model serving", "Pitch deck"],
@@ -126,6 +119,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Real-estate voice agent",
+    category: "Client work",
     kind: "Freelance",
     body: "Answers inbound calls about availability, bookings and reservations. Raised the client's operational throughput by 60% within two weeks of going live.",
     tags: ["Voice AI", "LLM agents", "Automation"],
@@ -133,6 +127,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Agentic inbox",
+    category: "Client work",
     kind: "Freelance",
     body: "Classifies a whole Gmail inbox: flags spam, routes job applications to HR, answers routine questions and archives priority threads to Google Docs. Manual triage went to zero.",
     tags: ["n8n", "LLM classification", "Gmail API"],
@@ -140,6 +135,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "RAG agent with LoRA",
+    category: "Projects",
     kind: "Project",
     body: "Adapted Mistral-7B with LoRA for a narrow retrieval task and built a Gradio harness to compare prompts.",
     tags: ["Mistral-7B", "LoRA", "PyTorch", "Hugging Face"],
@@ -147,6 +143,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Motion from WiFi signals",
+    category: "Projects",
     kind: "Project",
     body: "Random Forest on WiFi Channel State Information that detects movement in a room at over 95% accuracy, with a live signal viewer.",
     tags: ["scikit-learn", "Signal processing"],
@@ -154,6 +151,7 @@ export const INDEX: IndexItem[] = [
   },
   {
     name: "Voice emotion detection",
+    category: "Projects",
     kind: "Project",
     body: "Web app that classifies a speaker's emotion from Librosa audio features behind a Flask API.",
     tags: ["Librosa", "Flask", "Audio ML"],
@@ -240,5 +238,28 @@ export const STACK = [
   {
     group: "Apps & data",
     items: ["Flutter", "Dart", "Next.js", "TypeScript", "Python", "PostgreSQL", "Supabase", "Stripe"],
+  },
+];
+
+export const CASES = [
+  {
+    slug: "placefy",
+    title: "Placefy",
+    kicker: "Lead developer · Flutter + Supabase",
+    line: "A local discovery app for Nitra, Slovakia, with six kinds of user on one database.",
+    metric: "21",
+    metricLabel: "audited security migrations",
+    status: "beta" as Status,
+    statusText: "iOS TestFlight + web",
+  },
+  {
+    slug: "updater",
+    title: "Updater.sk",
+    kicker: "Sole engineer · n8n + Claude API",
+    line: "A Slovak news site that writes itself every day, with a human editor in the loop.",
+    metric: "$0.026",
+    metricLabel: "per published article",
+    status: "live" as Status,
+    statusText: "live at updater.sk",
   },
 ];

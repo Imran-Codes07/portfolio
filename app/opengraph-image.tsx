@@ -8,7 +8,7 @@ const rows: [string, string, string][] = [
   ["placefy", "beta", "#4ade80"],
   ["updater.sk", "live", "#4ade80"],
   ["autosense-pk", "building", "#fbbf24"],
-  ["servemind", "archived", "#8f8a7d"],
+  ["servemind", "archived", "#9db0d4"],
 ];
 
 export default function OpengraphImage() {
@@ -19,24 +19,24 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#f4f1ea",
+          background: "#fafbfd",
           padding: 72,
           fontFamily: "serif",
-          color: "#16150f",
+          color: "#0a1929",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 690 }}>
-          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, letterSpacing: 3, color: "#57534a" }}>
+          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, letterSpacing: 3, color: "#5b6573" }}>
             MUHAMMAD IMRAN · AI ENGINEER
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 68, lineHeight: 1.06, letterSpacing: -1.5 }}>
             <div style={{ display: "flex", whiteSpace: "nowrap" }}>I build AI that</div>
             <div style={{ display: "flex", whiteSpace: "nowrap" }}>survives contact</div>
             <div style={{ display: "flex", whiteSpace: "nowrap" }}>
-              with&nbsp;<span style={{ color: "#c2410c" }}>real users.</span>
+              with&nbsp;<span style={{ color: "#0055ff" }}>real users.</span>
             </div>
           </div>
-          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, color: "#57534a" }}>
+          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, color: "#5b6573" }}>
             Islamabad, PK · BS AI, NUTECH &apos;27
           </div>
         </div>
@@ -47,19 +47,19 @@ export default function OpengraphImage() {
             width: 330,
             marginLeft: "auto",
             alignSelf: "center",
-            background: "#12120f",
+            background: "#001e5c",
             borderRadius: 10,
             padding: 28,
             fontFamily: "monospace",
             fontSize: 21,
-            color: "#ebe7dc",
+            color: "#eaf1ff",
           }}
         >
-          <div style={{ display: "flex", color: "#8f8a7d", marginBottom: 14 }}>
-            <span style={{ color: "#c2410c" }}>$</span>&nbsp;systems --status
+          <div style={{ display: "flex", color: "#9db0d4", marginBottom: 14 }}>
+            <span style={{ color: "#0055ff" }}>$</span>&nbsp;systems --status
           </div>
           {rows.map(([n, s, c]) => (
-            <div key={n} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid rgba(235,231,220,0.12)" }}>
+            <div key={n} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid rgba(234,241,255,0.12)" }}>
               <span>{n}</span>
               <span style={{ display: "flex", alignItems: "center", color: c }}>
                 <span style={{ width: 10, height: 10, borderRadius: 10, background: c, marginRight: 10 }} />
