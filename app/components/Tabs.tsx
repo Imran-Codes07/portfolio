@@ -61,7 +61,7 @@ export default function Tabs({ tabs, dark = false }: { tabs: Tab[]; dark?: boole
               {on ? (
                 <motion.span
                   layoutId={`${base}-underline`}
-                  className={clsx("absolute inset-x-2 -bottom-px h-0.5 rounded-full", dark ? "bg-sky" : "bg-signal")}
+                  className={clsx("absolute inset-x-2 -bottom-px h-0.5 rounded-full", dark ? "bg-accent" : "bg-signal")}
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}
                 />
               ) : null}

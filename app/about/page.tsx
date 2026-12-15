@@ -25,9 +25,9 @@ export default function AboutPage() {
             <Portrait size={320} className="w-[60%] md:w-full" />
           </Reveal>
           <Reveal delay={0.08} className="md:col-span-8">
-            <p className="label text-signal">About</p>
-            <h1 className="mt-5 font-serif text-title text-balance">
-              A model in a notebook isn&apos;t a product. <em className="text-signal">I build the rest.</em>
+            <p className="label text-accent">About</p>
+            <h1 className="display mt-5 text-title text-balance [&_em]:serif-i">
+              A model in a notebook isn&apos;t a product. <em className="text-accent">I build the rest.</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
               I started with training and tuning models, then learned the half that makes them useful: apps, data
@@ -64,7 +64,7 @@ export default function AboutPage() {
                         <p className="font-mono text-sm text-ink-3 sm:pt-1">{e.when}</p>
                         <div>
                           <h3 className="text-xl font-medium tracking-tight">{e.role}</h3>
-                          <p className="mt-1 text-signal">{e.org}</p>
+                          <p className="mt-1 text-accent">{e.org}</p>
                           <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{e.body}</p>
                         </div>
                       </li>
@@ -82,7 +82,7 @@ export default function AboutPage() {
                         <h3 className="label text-ink-3">{g.group}</h3>
                         <ul className="mt-4 flex flex-wrap gap-2">
                           {g.items.map((t) => (
-                            <li key={t} className="rounded-full bg-signal-soft px-3 py-1 font-mono text-xs text-signal">
+                            <li key={t} className="rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent">
                               {t}
                             </li>
                           ))}

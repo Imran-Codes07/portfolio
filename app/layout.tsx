@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
+import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "./data";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import Loader from "./components/Loader";
+import SmoothScroll from "./components/SmoothScroll";
+
+const inter = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
 
 const serif = Instrument_Serif({
   variable: "--font-serif-display",
@@ -51,19 +59,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafbfd",
+  themeColor: "#0a1929",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${GeistMono.variable} ${serif.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('mi-boot')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="font-sans antialiased">
+        <div id="boot-cover" aria-hidden className="fixed inset-0 z-[99] hidden bg-deep" />
         <a
           href="#main"
           className="label sr-only z-[100] rounded bg-signal px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>
+        <Loader />
+        <SmoothScroll />
         <Nav />
         <main id="main">{children}</main>
         <Footer />

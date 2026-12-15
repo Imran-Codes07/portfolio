@@ -33,7 +33,7 @@ export default function WorkList() {
                 }}
                 className={clsx(
                   "relative rounded-full border px-4 py-2 text-sm transition-colors",
-                  on ? "border-ink text-white" : "border-rule-strong text-ink-2 hover:border-ink hover:text-ink",
+                  on ? "border-ink text-paper" : "border-rule-strong text-ink-2 hover:border-ink hover:text-ink",
                 )}
               >
                 {on ? (
@@ -66,7 +66,7 @@ export default function WorkList() {
               onToggle={() => setOpen(open === item.name ? null : item.name)}
               header={
                 <span className="grid gap-1 md:grid-cols-[1fr_auto] md:items-baseline md:gap-6">
-                  <span className="font-serif text-2xl leading-tight md:text-3xl">
+                  <span className="text-2xl leading-tight tracking-tight md:text-3xl">
                     {item.name}
                     {item.badge ? (
                       <span className="ml-3 inline-block -translate-y-1 rounded-full bg-signal px-2.5 py-0.5 align-middle font-mono text-[11px] text-white">
@@ -85,7 +85,7 @@ export default function WorkList() {
                 <p className="max-w-2xl leading-relaxed text-ink-2 md:col-span-8">{item.body}</p>
                 <ul className="flex flex-wrap content-start gap-1.5 md:col-span-4 md:justify-end" aria-label="Tools">
                   {item.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-signal-soft px-2.5 py-1 font-mono text-[11px] text-signal">
+                    <li key={t} className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">
                       {t}
                     </li>
                   ))}

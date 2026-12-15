@@ -26,7 +26,7 @@ export function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Stack">
       {items.map((t) => (
-        <li key={t} className="rounded-full bg-signal-soft px-3 py-1 font-mono text-xs text-signal">
+        <li key={t} className="rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent">
           {t}
         </li>
       ))}
@@ -37,7 +37,7 @@ export function Chips({ items }: { items: string[] }) {
 export function PanelTitle({ children, sub }: { children: React.ReactNode; sub?: React.ReactNode }) {
   return (
     <div className="mb-8 max-w-2xl">
-      <h3 className="font-serif text-3xl leading-tight text-balance md:text-4xl">{children}</h3>
+      <h3 className="text-3xl leading-tight tracking-tight text-balance md:text-4xl">{children}</h3>
       {sub ? <p className="mt-3 leading-relaxed text-ink-2">{sub}</p> : null}
     </div>
   );

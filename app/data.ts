@@ -25,10 +25,10 @@ export const STATUS_LABEL: Record<Status, string> = {
 };
 
 export const PROOF = [
-  { value: "30+", label: "Supabase tables locked down in 21 audited migrations" },
-  { value: "$0.026", label: "to write and file one Slovak news article with AI" },
-  { value: "~30", label: "screens rebuilt from Figma to Flutter for Placefy" },
-  { value: "Top 4", label: "Model Kombat AI agent competition, NaSCon'26" },
+  { value: "30+", title: "Tables secured", sub: "Row Level Security · Placefy", label: "Supabase tables locked down in 21 audited migrations" },
+  { value: "21", title: "Migrations shipped", sub: "Four gates each", label: "security migrations, each through four checks" },
+  { value: "$0.026", title: "Per AI-written article", sub: "Updater.sk pipeline", label: "to write and file one Slovak news article with AI" },
+  { value: "Top 4", title: "Model Kombat", sub: "NaSCon'26 AI agents", label: "Model Kombat AI agent competition, NaSCon'26" },
 ];
 
 export const PLACEFY = {

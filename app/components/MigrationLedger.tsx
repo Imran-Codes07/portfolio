@@ -13,7 +13,7 @@ export default function MigrationLedger() {
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-mono text-xs text-ink-2">RLS migrations</p>
         <p className="font-mono text-xs">
-          <span className="text-signal">21 / 21 merged</span>
+          <span className="text-accent">21 / 21 merged</span>
           <span className="text-ink-3"> · 30+ tables</span>
         </p>
       </div>

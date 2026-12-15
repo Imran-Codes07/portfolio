@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -45,20 +46,17 @@ export default function Nav() {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled && !open ? "border-b border-rule bg-paper/90 backdrop-blur-md" : "border-b border-transparent",
+        scrolled && !open ? "bg-paper/70 backdrop-blur-md" : "",
       )}
     >
-      <nav aria-label="Main" className="wrap flex h-16 items-center justify-between gap-6">
+      <nav aria-label="Main" className="wrap relative flex h-[72px] items-center justify-between gap-6">
         <Link href="/" className="relative z-[60] flex items-center gap-2.5 font-mono text-sm" onClick={() => setOpen(false)}>
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-signal font-serif text-base text-white italic">
-            i
-          </span>
-          <span>
-            muhammad<span className="text-signal">.</span>imran
+          <span className="flex h-9 items-center rounded-md border border-rule-strong px-2.5 font-sans text-sm font-medium tracking-[0.2em]">
+            M<span className="text-accent">·</span>I
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 rounded-full border border-rule bg-paper-2 p-1 md:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-rule bg-paper-2/70 p-1 backdrop-blur-md md:flex">
           {LINKS.map((l) => {
             const on = isActive(path, l.href);
             return (
@@ -66,7 +64,7 @@ export default function Nav() {
                 {on ? (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-ink"
+                    className="absolute inset-0 rounded-full bg-paper-3 ring-1 ring-rule-strong"
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
                   />
                 ) : null}
@@ -74,8 +72,8 @@ export default function Nav() {
                   href={l.href}
                   aria-current={on ? "page" : undefined}
                   className={clsx(
-                    "relative z-10 block rounded-full px-4 py-1.5 text-sm transition-colors",
-                    on ? "text-white" : "text-ink-2 hover:text-ink",
+                    "relative z-10 block rounded-full px-4 py-1.5 text-[13px] transition-colors",
+                    on ? "text-ink" : "text-ink-2 hover:text-ink",
                   )}
                 >
                   {l.label}
@@ -86,21 +84,22 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href={PROFILE.resume}
-            target="_blank"
-            rel="noopener"
-            className="hidden items-center gap-2 rounded-full bg-signal px-4 py-2 text-sm text-white transition-colors hover:bg-signal-hover sm:inline-flex"
+          <Link
+            href="/contact"
+            className="group hidden items-center gap-3 rounded-full border border-rule-strong bg-paper-2/70 py-1 pr-1 pl-1.5 text-[13px] backdrop-blur-md transition-colors hover:border-accent sm:inline-flex"
           >
-            Resume <span aria-hidden>↓</span>
-            <span className="sr-only">(PDF, opens in a new tab)</span>
-          </a>
+            <Image src="/portrait.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
+            Start a project
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-signal text-white transition-transform duration-300 group-hover:rotate-[-45deg]">
+              →
+            </span>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="relative z-[60] flex h-10 items-center gap-2 rounded-full border border-rule-strong bg-paper-2 px-4 text-sm md:hidden"
+            className="relative z-[60] flex h-10 items-center gap-2 rounded-full border border-rule-strong bg-paper-2/80 px-4 text-sm backdrop-blur-md md:hidden"
           >
             <span>{open ? "Close" : "Menu"}</span>
             <span aria-hidden className="relative block h-2.5 w-3.5">
@@ -126,7 +125,7 @@ export default function Nav() {
           <motion.div
             id="mobile-menu"
             key="menu"
-            className="fixed inset-0 z-50 flex flex-col bg-paper px-[var(--gutter)] pt-24 pb-10 md:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-deep px-[var(--gutter)] pt-24 pb-10 md:hidden"
             initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
@@ -148,7 +147,7 @@ export default function Nav() {
                     aria-current={isActive(path, l.href) ? "page" : undefined}
                     className="flex items-baseline justify-between py-4"
                   >
-                    <span className={clsx("font-serif text-5xl", isActive(path, l.href) && "text-signal italic")}>
+                    <span className={clsx("display text-5xl", isActive(path, l.href) && "serif-i")}>
                       {l.label}
                     </span>
                     <span className="font-mono text-xs text-ink-3">0{i + 1}</span>

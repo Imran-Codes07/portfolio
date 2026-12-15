@@ -18,7 +18,7 @@ export default function WorkPage() {
         eyebrow="Work"
         title={
           <>
-            Things I&apos;ve shipped, <em className="text-signal">and how.</em>
+            Things I&apos;ve shipped, <em className="text-accent">and how.</em>
           </>
         }
         intro="Two case studies first. Open them for the details; the rest is below."
@@ -30,11 +30,11 @@ export default function WorkPage() {
             <Reveal as="li" key={c.slug} delay={i * 0.08}>
               <Link
                 href={`/work/${c.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-console p-7 text-console-ink transition-transform duration-500 hover:-translate-y-1 md:p-10"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-paper-2 p-7 text-console-ink transition-transform duration-500 hover:-translate-y-1 md:p-10"
               >
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-sky transition-transform duration-500 group-hover:scale-x-100"
+                  className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
                 />
                 <div className="on-dark flex items-center justify-between gap-4">
                   <p className="label flex items-center gap-2 text-console-dim">
@@ -43,15 +43,15 @@ export default function WorkPage() {
                   </p>
                   <span className="font-mono text-xs text-console-dim">Case 0{i + 1}</span>
                 </div>
-                <h2 className="mt-14 font-serif text-6xl tracking-tight md:text-7xl">{c.title}</h2>
-                <p className="mt-2 font-mono text-xs text-sky">{c.kicker}</p>
+                <h2 className="display mt-14 text-5xl md:text-6xl">{c.title}</h2>
+                <p className="mt-2 font-mono text-xs text-accent">{c.kicker}</p>
                 <p className="mt-5 max-w-md leading-relaxed text-console-dim">{c.line}</p>
                 <div className="mt-12 flex items-end justify-between gap-6 border-t border-console-rule pt-6">
                   <p>
-                    <span className="font-serif text-5xl">{c.metric}</span>
+                    <span className="text-5xl font-light tracking-tight">{c.metric}</span>
                     <span className="mt-1 block text-sm text-console-dim">{c.metricLabel}</span>
                   </p>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper-2 text-ink transition-all duration-300 group-hover:rotate-[-45deg] group-hover:bg-sky">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-paper transition-all duration-300 group-hover:rotate-[-45deg] group-hover:bg-accent">
                     <span aria-hidden>→</span>
                     <span className="sr-only">Read the {c.title} case study</span>
                   </span>
@@ -64,7 +64,7 @@ export default function WorkPage() {
 
       <section aria-labelledby="more-title" className="wrap pb-28 md:pb-36">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="more-title" className="font-serif text-title">More work</h2>
+          <h2 id="more-title" className="display text-title">More <span className="serif-i">work.</span></h2>
           <p className="text-sm text-ink-3">Tap a row to open it.</p>
         </Reveal>
         <WorkList />

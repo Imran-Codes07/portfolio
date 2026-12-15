@@ -56,13 +56,13 @@ export default function UpdaterTabs() {
                     <li key={s.k} className="grid grid-cols-[auto_1fr] gap-4 md:block md:text-center">
                       <span
                         className={`relative z-10 grid h-7 w-7 place-items-center rounded-full border font-mono text-[11px] md:mx-auto ${
-                          human ? "border-sky bg-sky text-console" : "border-console-rule bg-console-2 text-console-dim"
+                          human ? "border-accent bg-accent text-console" : "border-console-rule bg-console-2 text-console-dim"
                         }`}
                       >
                         {i + 1}
                       </span>
                       <div>
-                        <p className={`font-mono text-sm md:mt-4 ${human ? "text-sky" : ""}`}>{s.k}</p>
+                        <p className={`font-mono text-sm md:mt-4 ${human ? "text-accent" : ""}`}>{s.k}</p>
                         <p className="mt-1 text-xs leading-relaxed text-console-dim">{s.d}</p>
                       </div>
                     </li>
@@ -83,7 +83,7 @@ export default function UpdaterTabs() {
                 </PanelTitle>
               </div>
               <div className="rounded-2xl border border-rule bg-paper-2 p-6 md:col-span-7 md:p-8">
-                <p className="font-serif text-7xl leading-none tracking-tight text-signal md:text-8xl">{UPDATER.cost}</p>
+                <p className="font-serif text-7xl leading-none tracking-tight text-accent md:text-8xl">{UPDATER.cost}</p>
                 <p className="mt-3 font-mono text-xs text-ink-2">{fmt(total)} tokens through the Claude API</p>
                 <div className="mt-7 flex h-3 overflow-hidden rounded-full bg-rule" aria-hidden>
                   <span className="bg-ink" style={{ width: `${(UPDATER.tokensIn / total) * 100}%` }} />
@@ -123,7 +123,7 @@ export default function UpdaterTabs() {
                   ["Publish", "One click, live on updater.sk."],
                 ].map(([k, d], i) => (
                   <li key={k} className="flex items-start gap-4 rounded-xl border border-rule bg-paper-2 p-4">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-signal-soft font-mono text-xs text-signal">{i + 1}</span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-xs text-accent">{i + 1}</span>
                     <span>
                       <span className="font-medium">{k}.</span> <span className="text-ink-2">{d}</span>
                     </span>

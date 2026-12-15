@@ -15,8 +15,8 @@ export default function Principles() {
           onToggle={() => setOpen(open === i ? null : i)}
           header={
             <span className="flex items-baseline gap-5">
-              <span className="font-mono text-xs text-signal">0{i + 1}</span>
-              <span className="font-serif text-2xl md:text-3xl">{p.title}</span>
+              <span className="font-mono text-xs text-accent">0{i + 1}</span>
+              <span className="text-2xl tracking-tight md:text-3xl">{p.title}</span>
             </span>
           }
         >

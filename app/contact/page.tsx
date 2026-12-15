@@ -18,14 +18,14 @@ export default function ContactPage() {
   return (
     <section className="wrap pt-32 pb-28 md:pt-40 md:pb-36">
       <Reveal>
-        <p className="label text-signal">Contact</p>
-        <h1 className="mt-5 max-w-4xl font-serif text-mega tracking-[-0.02em] text-balance">
-          Building AI that has to work in the real world? <em className="text-signal">Let&apos;s talk.</em>
+        <p className="label text-accent">Contact</p>
+        <h1 className="display mt-5 max-w-5xl text-mega text-balance [&_em]:serif-i">
+          Building AI that has to work in the real world? <em className="text-accent">Let&apos;s talk.</em>
         </h1>
       </Reveal>
 
       <div className="mt-16 grid gap-5 lg:grid-cols-12">
-        <Reveal delay={0.06} className="rounded-3xl bg-console p-7 text-console-ink md:p-10 lg:col-span-7">
+        <Reveal delay={0.06} className="rounded-2xl border border-rule bg-paper-2 p-7 md:p-10 lg:col-span-7">
           <p className="label text-console-dim">Email</p>
           <ul className="mt-4 divide-y divide-console-rule border-y border-console-rule">
             {PROFILE.emails.map((e) => (
@@ -53,7 +53,7 @@ export default function ContactPage() {
                   className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-rule bg-paper-2 px-6 py-5 transition-colors duration-300 hover:border-signal"
                 >
                   <span>
-                    <span className="block font-serif text-3xl transition-colors group-hover:text-signal">{l.label}</span>
+                    <span className="display block text-3xl transition-colors group-hover:text-accent">{l.label}</span>
                     <span className="font-mono text-xs text-ink-3">{l.note}</span>
                   </span>
                   <span

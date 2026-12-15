@@ -7,31 +7,33 @@ Agency Agents desktop app, v0.3.3) as the review checklist.
 **User + job:** a recruiter, hiring engineer or founder deciding in under a minute whether
 Muhammad can ship AI that works in production, then how to reach him.
 
-**First-read object:** the hero: one claim, Muhammad's photo, two buttons. Nothing else
-competes on the first screen.
+**Reference:** thefxj.com, for its pacing, scale and motion: a cinematic hero, big uppercase
+type with one italic serif word, marquees, scroll-lit text, accordions and a self-drawing timeline.
+Recoloured to Muhammad's own palette, not copied.
 
-**Primary action:** open the work, or get in touch. The resume PDF is in the nav on every page.
+**First-read object:** the hero: the claim split around Muhammad's photo, a rotating
+"I build ___" line with matching chips, and one button to the work.
 
-**Density:** spacious headlines, dense evidence. Case studies show the mechanism (migration
-gates, the pipeline, the cost per article), not screenshots of marketing.
+**Primary action:** view the work, or start a project. The resume PDF is in the menu.
 
-**Hierarchy:** split across pages so no screen is a wall of text.
-Home (claim, numbers, three doors) · Work (two case cards, filterable accordion of the rest) ·
-Case pages (tabs: one idea per tab) · About (photo, short bio, tabs) · Contact.
+**Hierarchy (home):** hero · tools marquee · scroll-lit statement and count-up numbers ·
+selected work with designed previews · services accordion with line drawings · seven-step
+process timeline · receipts marquee (real numbers, no invented testimonials) · about with
+timeline · call to action · footer with interactive letters. Work, case studies, About and
+Contact are separate pages with tabs and accordions so no screen is a wall of text.
 
-**Interaction model:** page curtain on navigation that names the destination, sliding nav pill,
-mobile menu that wipes open and closed, tabs that slide in the direction you move, accordions
-that open one at a time, filter chips that animate. Everything respects
-`prefers-reduced-motion`.
+**Interaction model:** one-time loading screen per session, inertial scrolling (Lenis), page
+curtain that names the destination, sliding nav pill, mobile menu that wipes open and closed.
+All of it switches off with `prefers-reduced-motion`.
 
-**Visual system:** the site's original palette: navy ink `#0A1929` on cool white `#FAFBFD`,
-blue `#0055FF` only for things you can act on or the one emphasised word, deep navy `#001E5C`
-for dark panels, sky `#66B2FF` as the accent on navy. Instrument Serif for voice, Geist for
-reading, Geist Mono for data. Green, amber and grey mean live, building and archived.
+**Visual system:** dark navy from the original palette: base `#0A1929`, deep `#06101F`, action
+blue `#0055FF`, sky `#66B2FF` for the italic accent words. Inter Tight for display and body,
+Instrument Serif italic for one word per heading, Geist Mono for labels. Light comes only
+from slow blue glows and a faint film grain. Green, amber and grey mean live, building and
+archived.
 
-**Forbidden defaults:** glass blobs and gradient orbs, skill-percentage bars, logo marquees,
-equal-weight card grids, scroll-jacked empty sections, "passionate developer" copy, any number
-that cannot be defended in an interview.
+**Forbidden defaults:** skill-percentage bars, invented testimonials or client logos, equal-weight
+card grids, "passionate developer" copy, any number that cannot be defended in an interview.
 
 **Finish evidence:** `npm run lint` and `npm run build` clean; every page and tab checked at
 1440px and 390px; no console errors.
