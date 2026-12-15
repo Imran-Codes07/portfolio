@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { PROOF } from "../../data";
-import CountUp from "../CountUp";
+import Milestones from "./Milestones";
 
 const TEXT =
   "I take AI from notebook to production. The app, the data rules, the pipeline and the checks that keep it honest, for teams who care whether it still works next month.";
@@ -36,17 +35,7 @@ export default function Statement() {
         ))}
       </p>
 
-      <ul className="mt-24 grid grid-cols-2 border-t border-rule md:mt-32 lg:grid-cols-4">
-        {PROOF.map((s, i) => (
-          <li key={s.label} className={`py-8 pr-6 ${i > 0 ? "lg:border-l lg:border-rule lg:pl-8" : ""} ${i % 2 ? "border-l border-rule pl-6 lg:pl-8" : ""}`}>
-            <p className="text-5xl font-light tracking-tight md:text-7xl">
-              <CountUp value={s.value} />
-            </p>
-            <p className="mt-4 text-sm text-ink">{s.title}</p>
-            <p className="label mt-1 text-ink-3">{s.sub}</p>
-          </li>
-        ))}
-      </ul>
+      <Milestones />
     </section>
   );
 }
