@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
 import StatusDot from "../components/StatusDot";
 import WorkList from "../components/WorkList";
+import GlowCard from "../components/GlowCard";
 import { CASES, STATUS_LABEL } from "../data";
 
 export const metadata: Metadata = {
@@ -28,9 +30,10 @@ export default function WorkPage() {
         <ul className="grid gap-5 md:grid-cols-2">
           {CASES.map((c, i) => (
             <Reveal as="li" key={c.slug} delay={i * 0.08}>
+              <GlowCard className="h-full">
               <Link
                 href={`/work/${c.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-paper-2 p-7 text-console-ink transition-transform duration-500 hover:-translate-y-1 md:p-10"
+                className="group relative flex h-full flex-col p-7 text-console-ink transition-transform duration-500 hover:-translate-y-1 md:p-10"
               >
                 <span
                   aria-hidden
@@ -43,7 +46,10 @@ export default function WorkPage() {
                   </p>
                   <span className="font-mono text-xs text-console-dim">Case 0{i + 1}</span>
                 </div>
-                <h2 className="display mt-14 text-5xl md:text-6xl">{c.title}</h2>
+                <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl ring-1 ring-white/10">
+                  <Image src={`/work/${c.slug}.jpg`} alt={`${c.title} screens`} fill sizes="(max-width: 768px) 90vw, 600px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                </div>
+                <h2 className="display mt-8 text-5xl md:text-6xl">{c.title}</h2>
                 <p className="mt-2 font-mono text-xs text-accent">{c.kicker}</p>
                 <p className="mt-5 max-w-md leading-relaxed text-console-dim">{c.line}</p>
                 <div className="mt-12 flex items-end justify-between gap-6 border-t border-console-rule pt-6">
@@ -57,6 +63,7 @@ export default function WorkPage() {
                   </span>
                 </div>
               </Link>
+              </GlowCard>
             </Reveal>
           ))}
         </ul>

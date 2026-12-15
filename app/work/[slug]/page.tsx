@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlacefyTabs from "../../components/PlacefyTabs";
@@ -39,7 +40,26 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         </Reveal>
       </header>
 
-      <section className="wrap pt-10 pb-24 md:pt-14 md:pb-32">
+      <section aria-label={`${c.title} screens`} className="wrap pt-10 md:pt-14">
+        <div className="grid gap-4 md:grid-cols-2">
+          {["", "-2"].map((suffix, k) => (
+            <Reveal key={suffix} delay={0.1 + k * 0.08}>
+              <div className="group relative aspect-[16/10] overflow-hidden rounded-2xl ring-1 ring-white/10">
+                <Image
+                  src={`/work/${c.slug}${suffix}.jpg`}
+                  alt={`${c.title} screens ${k + 1}`}
+                  fill
+                  priority={k === 0}
+                  sizes="(max-width: 768px) 95vw, 640px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap pt-14 pb-24 md:pt-20 md:pb-32">
         <Reveal delay={0.1}>{c.slug === "placefy" ? <PlacefyTabs /> : <UpdaterTabs />}</Reveal>
       </section>
 
