@@ -1,184 +1,137 @@
-"use client";
+import { UPDATER } from "../data";
+import Reveal from "./Reveal";
 
-import { useRef } from "react";
-import { motion, useScroll } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import UpdaterMockup from "./UpdaterMockup";
+function Meta({ k, v }: { k: string; v: React.ReactNode }) {
+  return (
+    <div className="border-t border-rule pt-3">
+      <dt className="label text-ink-3">{k}</dt>
+      <dd className="mt-1.5 text-sm leading-snug">{v}</dd>
+    </div>
+  );
+}
 
-const TECH_PILLS = ["NEXT.JS", "SUPABASE", "N8N", "CLAUDE API", "VERCEL"];
-
-const CLOSING_PILLS = [
-  "Next.js 16",
-  "TypeScript",
-  "Tailwind v4",
-  "Supabase",
-  "n8n",
-  "Claude API",
-  "Vercel",
-  "Antigravity",
-];
-
-const BEATS = [
-  {
-    eyebrow: "BEAT 01 / INTRO",
-    title: "A publication that writes itself.",
-    body: "Updater is a Slovak-language media brand built for the 18-34 crowd. The challenge: ship daily content across money, tech, and future-of-work without a daily editorial team. The answer: a pipeline that does the heavy lifting, with humans in the loop only where judgment is needed.",
-  },
-  {
-    eyebrow: "BEAT 02 / THE PIPELINE",
-    title: "Four RSS feeds in, finished Slovak articles out.",
-    body: "Built end to end in n8n: ingest four curated RSS feeds, deduplicate against what is already published, generate a finished article via the Anthropic Claude API in Slovak, then write it back to Supabase as a draft. The whole thing runs on a cron and handles retries per-item.",
-  },
-  {
-    eyebrow: "BEAT 03 / SCHEMA & AUTH",
-    title: "Row Level Security, JWT auth, a service-role twist.",
-    body: "Supabase schema modeled for articles, authors, ad slots, and editorial state. RLS locks down public reads cleanly, but server-side inserts needed a JWT pattern with a service-role bearer token to get past a PostgREST role-resolution quirk. Once that clicked, every other table fell into place.",
-  },
-  {
-    eyebrow: "BEAT 04 / HUMAN IN THE LOOP",
-    title: "A review UI for the things AI gets wrong.",
-    body: "An internal /admin route where the editor previews each AI-generated draft, edits inline, and publishes. Prompt-tuning iterations happen here: read the AI's output, note what feels off in Slovak word order or punctuation, update the system prompt, ship the next batch.",
-  },
-  {
-    eyebrow: "BEAT 05 / UNIT ECONOMICS",
-    title: "$0.026 per published article.",
-    body: "End-to-end cost per AI-generated article, including ~1,857 input tokens and ~1,358 output tokens against Claude Sonnet 4.6. The pipeline pays for itself before the first cup of coffee.",
-  },
-];
+const fmt = (n: number) => n.toLocaleString("en-US");
 
 export default function UpdaterCase() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start start", "end end"],
-  });
-
+  const total = UPDATER.tokensIn + UPDATER.tokensOut;
   return (
-    <section
-      id="updater"
-      aria-labelledby="updater-heading"
-      className="relative w-full"
-    >
-      <div className="section-pad mx-auto w-full max-w-7xl px-6">
-        <div className="flex flex-col gap-6">
-          <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-            04 / FEATURED WORK
-          </span>
-          <h2
-            id="updater-heading"
-            className="font-sans text-section font-medium tracking-tighter text-text-primary"
-          >
-            Updater.sk
-            <span className="font-display-italic text-accent">.</span>
-          </h2>
-          <p className="max-w-xl font-sans text-lg text-text-muted">
-            Slovak Gen Z media platform combining money, tech, and future-of-work.
-            AI-automated, video-first, live at updater.sk.
+    <article id="updater" aria-labelledby="updater-title" className="scroll-mt-24">
+      <Reveal className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="label text-signal">Case 02</p>
+          <h3 id="updater-title" className="mt-3 font-serif text-6xl tracking-tight md:text-8xl">
+            Updater<span className="text-signal">.sk</span>
+          </h3>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2 text-pretty md:text-xl">
+            A Slovak news site for Gen Z that publishes every day without a daily newsroom. I built the
+            first version of the site and the whole pipeline that writes it, as the only engineer. I
+            don&apos;t speak Slovak, which is exactly why the human review step exists.
           </p>
-          <div className="flex flex-wrap gap-2">
-            {TECH_PILLS.map((p) => (
+        </div>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-end lg:col-span-5">
+          <Meta k="Role" v="Sole engineer, v1 and automation" />
+          <Meta k="Client" v="BitPot s.r.o., Slovakia" />
+          <Meta k="Cost" v={`${UPDATER.cost} per published article`} />
+          <Meta
+            k="Status"
+            v={
+              <a href="https://updater.sk" target="_blank" rel="noopener" className="link-u inline-flex items-center gap-2">
+                <span aria-hidden className="dot dot-live" /> Live at updater.sk ↗
+              </a>
+            }
+          />
+        </dl>
+      </Reveal>
+
+      <Reveal className="mt-14 rounded-md bg-console p-6 text-console-ink md:p-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <p className="label text-console-dim">The pipeline, n8n on a schedule</p>
+          <p className="font-mono text-xs text-console-dim">one article, end to end</p>
+        </div>
+
+        <div className="relative mt-10 hidden md:block" aria-hidden>
+          <div className="absolute top-[11px] right-[8%] left-[8%] h-px bg-console-rule">
+            <span className="packet" />
+            <span className="packet" style={{ animationDelay: "-2s" }} />
+            <span className="packet" style={{ animationDelay: "-4s" }} />
+          </div>
+        </div>
+        <ol className="mt-8 grid gap-6 md:mt-0 md:grid-cols-6 md:gap-4">
+          {UPDATER.steps.map((s, i) => (
+            <li key={s.k} className="relative grid grid-cols-[auto_1fr] gap-4 md:block md:text-center">
               <span
-                key={p}
-                className="glass rounded-full px-3 py-1 font-mono text-eyebrow uppercase text-text-primary"
+                className={`relative z-10 grid h-6 w-6 place-items-center rounded-full border font-mono text-[10px] md:mx-auto ${
+                  s.k === "Review"
+                    ? "border-build-bright bg-console text-build-bright"
+                    : "border-console-rule bg-console-2 text-console-dim"
+                }`}
               >
-                {p}
+                {i + 1}
               </span>
-            ))}
-          </div>
-        </div>
+              <div>
+                <p className={`font-mono text-sm md:mt-4 ${s.k === "Review" ? "text-build-bright" : ""}`}>{s.k}</p>
+                <p className="mt-1 text-xs leading-relaxed text-console-dim">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
 
-        <div
-          ref={wrapperRef}
-          className="relative mt-16 w-full lg:min-h-[500vh]"
-        >
-          <div className="relative hidden grid-cols-12 gap-12 lg:grid">
-            <div className="flex flex-col lg:col-span-5">
-              {BEATS.map((b) => (
-                <motion.div
-                  key={b.eyebrow}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, margin: "-30% 0px" }}
-                  transition={{ duration: 0.6, ease: "easeOut" }}
-                  className="flex min-h-screen flex-col justify-center gap-4 py-12"
-                >
-                  <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-                    {b.eyebrow}
-                  </span>
-                  <h3 className="font-sans text-3xl font-medium tracking-tight text-text-primary lg:text-4xl">
-                    {b.title}
-                  </h3>
-                  <p className="font-sans text-base text-text-muted lg:text-lg">
-                    {b.body}
-                  </p>
-                </motion.div>
-              ))}
+      <div className="mt-5 grid gap-5 lg:grid-cols-12">
+        <Reveal className="rounded-md border border-rule bg-paper-2 p-6 md:p-8 lg:col-span-7">
+          <p className="label text-ink-3">What one article costs</p>
+          <div className="mt-5 flex flex-wrap items-end gap-x-8 gap-y-4">
+            <p className="font-serif text-7xl leading-none tracking-tight md:text-8xl">{UPDATER.cost}</p>
+            <p className="pb-2 font-mono text-xs text-ink-2">{fmt(total)} tokens, Claude API</p>
+          </div>
+          <div className="mt-7 flex h-3 overflow-hidden rounded-full bg-rule" aria-hidden>
+            <span className="bg-ink" style={{ width: `${(UPDATER.tokensIn / total) * 100}%` }} />
+            <span className="bg-signal" style={{ width: `${(UPDATER.tokensOut / total) * 100}%` }} />
+          </div>
+          <dl className="mt-3 flex justify-between font-mono text-xs">
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-ink" />
+              <dt className="text-ink-2">input</dt>
+              <dd>{fmt(UPDATER.tokensIn)}</dd>
             </div>
-
-            <div className="lg:col-span-7 lg:sticky lg:top-32 lg:flex lg:h-screen lg:items-center lg:self-start">
-              <UpdaterMockup scrollYProgress={scrollYProgress} />
+            <div className="flex items-center gap-2">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-signal" />
+              <dt className="text-ink-2">output</dt>
+              <dd>{fmt(UPDATER.tokensOut)}</dd>
             </div>
-          </div>
+          </dl>
+          <p className="mt-6 max-w-lg leading-relaxed text-ink-2">
+            Cheap enough to publish daily, which is the whole business case. Drafts land in Supabase behind
+            Row Level Security; server-side inserts use a service-role pattern so the public API can&apos;t write.
+          </p>
+        </Reveal>
 
-          <div className="flex flex-col gap-12 lg:hidden">
-            {BEATS.map((b, i) => (
-              <motion.div
-                key={b.eyebrow}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="flex flex-col gap-6"
-              >
-                <div className="flex flex-col gap-3">
-                  <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-                    {b.eyebrow}
-                  </span>
-                  <h3 className="font-sans text-2xl font-medium tracking-tight text-text-primary">
-                    {b.title}
-                  </h3>
-                  <p className="font-sans text-base text-text-muted">
-                    {b.body}
-                  </p>
-                </div>
-                <div className="mx-auto w-full max-w-md">
-                  <UpdaterMockup
-                    scrollYProgress={scrollYProgress}
-                    staticBeat={i + 1}
-                  />
-                </div>
-              </motion.div>
-            ))}
+        <Reveal delay={0.08} className="flex flex-col gap-5 lg:col-span-5">
+          <div className="rounded-md border border-rule p-6 md:p-8">
+            <p className="label text-ink-3">Human in the loop</p>
+            <p className="mt-3 leading-relaxed text-ink-2">
+              An editor previews, fixes and publishes each draft in an admin screen I built. Their
+              corrections fed back into the system prompt until the Slovak grammar and tone held up on
+              their own.
+            </p>
           </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-12">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-eyebrow uppercase tracking-wide text-text-muted">
-              WHAT WAS USED
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {CLOSING_PILLS.map((p) => (
-                <span
-                  key={p}
-                  className="glass rounded-full px-3 py-1 font-mono text-[0.7rem] text-text-primary"
-                >
-                  {p}
-                </span>
-              ))}
-            </div>
+          <div className="rounded-md border border-rule p-6 md:p-8">
+            <p className="label text-ink-3">And for social</p>
+            <p className="mt-3 leading-relaxed text-ink-2">
+              A second n8n pipeline turns news into social posts: Gemini scores virality, an image model
+              draws the visual, and finished posts land in Google Drive.
+            </p>
           </div>
-          <a
-            href="https://updater.sk"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-strong inline-flex items-center gap-2 rounded-full px-5 py-2 font-sans text-sm font-medium text-text-primary"
-          >
-            Visit updater.sk
-            <ArrowUpRight size={14} aria-hidden />
-          </a>
-        </div>
+        </Reveal>
       </div>
-    </section>
+
+      <Reveal className="mt-6 flex flex-wrap gap-2" delay={0.05}>
+        {UPDATER.stack.map((t) => (
+          <span key={t} className="rounded-full border border-rule px-3 py-1 font-mono text-xs text-ink-2">
+            {t}
+          </span>
+        ))}
+      </Reveal>
+    </article>
   );
 }

@@ -1,8 +1,15 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Muhammad Imran, AI/ML Developer";
+export const alt = "Muhammad Imran, AI Engineer: I build AI that survives contact with real users.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const rows: [string, string, string][] = [
+  ["placefy", "beta", "#4ade80"],
+  ["updater.sk", "live", "#4ade80"],
+  ["autosense-pk", "building", "#fbbf24"],
+  ["servemind", "archived", "#8f8a7d"],
+];
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -12,88 +19,54 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          position: "relative",
-          background: "#FAFBFD",
-          backgroundImage:
-            "radial-gradient(circle at 15% 20%, rgba(0, 85, 255, 0.16), transparent 55%), radial-gradient(circle at 85% 80%, rgba(102, 178, 255, 0.18), transparent 55%)",
-          padding: 80,
-          fontFamily: "sans-serif",
+          background: "#f4f1ea",
+          padding: 72,
+          fontFamily: "serif",
+          color: "#16150f",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 80,
-            right: 80,
-            display: "flex",
-            alignItems: "center",
-            fontFamily: "monospace",
-            fontSize: 18,
-            color: "#5B6573",
-            letterSpacing: "0.16em",
-          }}
-        >
-          AVAILABLE Q2 2026
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 690 }}>
+          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, letterSpacing: 3, color: "#57534a" }}>
+            MUHAMMAD IMRAN · AI ENGINEER
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 68, lineHeight: 1.06, letterSpacing: -1.5 }}>
+            <div style={{ display: "flex", whiteSpace: "nowrap" }}>I build AI that</div>
+            <div style={{ display: "flex", whiteSpace: "nowrap" }}>survives contact</div>
+            <div style={{ display: "flex", whiteSpace: "nowrap" }}>
+              with&nbsp;<span style={{ color: "#c2410c" }}>real users.</span>
+            </div>
+          </div>
+          <div style={{ display: "flex", fontFamily: "monospace", fontSize: 22, color: "#57534a" }}>
+            Islamabad, PK · BS AI, NUTECH &apos;27
+          </div>
         </div>
-
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            flex: 1,
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 80,
-              fontWeight: 500,
-              color: "#0A1929",
-              lineHeight: 1,
-              letterSpacing: "-0.03em",
-              display: "flex",
-            }}
-          >
-            Muhammad Imran
-          </div>
-
-          <div
-            style={{
-              width: 60,
-              height: 3,
-              background: "#0055FF",
-              marginTop: 36,
-              marginBottom: 24,
-            }}
-          />
-
-          <div
-            style={{
-              fontSize: 36,
-              color: "#5B6573",
-              display: "flex",
-              fontStyle: "italic",
-            }}
-          >
-            AI/ML Developer
-          </div>
-        </div>
-
-        <div
-          style={{
-            position: "absolute",
-            bottom: 80,
-            right: 80,
-            display: "flex",
-            alignItems: "center",
+            width: 330,
+            marginLeft: "auto",
+            alignSelf: "center",
+            background: "#12120f",
+            borderRadius: 10,
+            padding: 28,
             fontFamily: "monospace",
-            fontSize: 18,
-            color: "#5B6573",
-            letterSpacing: "0.16em",
+            fontSize: 21,
+            color: "#ebe7dc",
           }}
         >
-          MUHAMMADIMRAN.DEV
+          <div style={{ display: "flex", color: "#8f8a7d", marginBottom: 14 }}>
+            <span style={{ color: "#c2410c" }}>$</span>&nbsp;systems --status
+          </div>
+          {rows.map(([n, s, c]) => (
+            <div key={n} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderTop: "1px solid rgba(235,231,220,0.12)" }}>
+              <span>{n}</span>
+              <span style={{ display: "flex", alignItems: "center", color: c }}>
+                <span style={{ width: 10, height: 10, borderRadius: 10, background: c, marginRight: 10 }} />
+                {s}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     ),

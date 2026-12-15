@@ -1,30 +1,30 @@
-# Muhammad Imran, Portfolio
+# Muhammad Imran · Portfolio
 
-Personal portfolio site. Built with Next.js 16, Tailwind v4, Motion, and Lenis. Deployed on Vercel.
+Personal site: an AI engineer's portfolio built around shipped systems, not adjectives.
+
+- Live: https://portfolio-ashy-phi-38.vercel.app
+- Design reasoning: [DESIGN.md](DESIGN.md)
+- All content: [`app/data.ts`](app/data.ts)
 
 ## Stack
-- Next.js 16 (App Router, TypeScript)
-- Tailwind CSS v4 (CSS-first theme)
-- Motion (animations)
-- Lenis (smooth scroll)
-- Geist Sans/Mono + Instrument Serif (italic accent)
 
-## Development
+Next.js 16 (App Router, TypeScript) · Tailwind CSS v4 · Motion · Geist and Instrument Serif · Vercel
+
+## Develop
+
 ```bash
 npm install
-npm run dev
-```
-
-Open http://localhost:3000.
-
-## Build
-```bash
+npm run dev     # http://localhost:3000
+npm run lint
 npm run build
-npm run start
 ```
+
+## Update the resume
+
+Replace `public/Muhammad_Imran_Resume.pdf`. The nav and contact links point to it.
 
 ## Deploy
-Vercel auto-deploys from the main branch. Framework preset is Next.js, region is fra1.
 
-## License
+Vercel builds every branch as a preview and deploys `main` to production.
+
 All rights reserved.

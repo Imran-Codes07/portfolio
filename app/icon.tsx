@@ -13,17 +13,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#FAFBFD",
-          border: "1px solid rgba(10, 25, 41, 0.08)",
-          borderRadius: 6,
-          fontSize: 18,
-          fontWeight: 600,
-          fontFamily: "sans-serif",
-          color: "#0055FF",
-          letterSpacing: "-0.02em",
+          background: "#16150f",
+          borderRadius: 5,
+          color: "#f4f1ea",
+          fontSize: 24,
+          fontFamily: "serif",
+          fontStyle: "italic",
         }}
       >
-        MI
+        i
       </div>
     ),
     { ...size },

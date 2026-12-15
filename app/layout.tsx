@@ -1,82 +1,68 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "./components/SmoothScroll";
-import Nav from "./components/Nav";
-import PageIntro from "./components/PageIntro";
-import ScrollProgress from "./components/ScrollProgress";
+import { SITE_URL } from "./data";
 
-const instrumentItalic = Instrument_Serif({
-  variable: "--font-display-italic",
+const serif = Instrument_Serif({
+  variable: "--font-serif-display",
   subsets: ["latin"],
   weight: "400",
-  style: "italic",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
+const title = "Muhammad Imran · AI Engineer";
+const description =
+  "AI engineer who takes AI from model to production: Flutter and Supabase apps, LLM content pipelines, voice agents and MLOps. Lead developer of Placefy, builder of Updater.sk.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://muhammadimran.dev"),
-  title: {
-    default: "Muhammad Imran, AI/ML Developer",
-    template: "%s, Muhammad Imran",
-  },
-  description:
-    "AI/ML developer and full-stack engineer building production AI platforms, automation pipelines, and AI-integrated systems. Currently working on Updater.sk and Placefy.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: "%s · Muhammad Imran" },
+  description,
   keywords: [
+    "Muhammad Imran",
     "AI engineer",
-    "ML developer",
-    "full-stack developer",
-    "Next.js",
+    "MLOps",
+    "LLM",
+    "Flutter",
     "Supabase",
     "n8n",
     "Claude API",
-    "Pakistan",
-    "portfolio",
+    "NUTECH",
+    "Islamabad",
   ],
-  authors: [{ name: "Muhammad Imran" }],
+  authors: [{ name: "Muhammad Imran", url: SITE_URL }],
   creator: "Muhammad Imran",
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
-    url: "https://muhammadimran.dev",
-    title: "Muhammad Imran, AI/ML Developer",
-    description:
-      "AI/ML developer building production AI platforms and automation pipelines.",
+    url: SITE_URL,
     siteName: "Muhammad Imran",
+    title,
+    description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Muhammad Imran, AI/ML Developer",
-    description:
-      "AI/ML developer building production AI platforms and automation pipelines.",
-    creator: "@muhammad_imran",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f4f1ea",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentItalic.variable}`}
-    >
-      <body className="bg-bg-base text-text-primary font-sans antialiased">
-        <PageIntro />
-        <ScrollProgress />
-        <SmoothScroll>
-          <Nav />
-          {children}
-        </SmoothScroll>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="label sr-only z-[100] rounded bg-ink px-3 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );
