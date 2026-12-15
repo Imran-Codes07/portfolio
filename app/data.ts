@@ -8,7 +8,7 @@ export const PROFILE = {
   role: "AI Engineer",
   location: "Islamabad, Pakistan",
   timezone: "PKT, UTC+5",
-  emails: ["ik84538@gmail.com", "muhammadimranf23@nutech.edu.pk"],
+  emails: ["ik8453800@gmail.com", "muhammadimranf23@nutech.edu.pk"],
   linkedin: "https://www.linkedin.com/in/muhammad-imran-02515b323/",
   github: "https://github.com/Imran-Codes07",
   resume: "/Muhammad_Imran_Resume.pdf",

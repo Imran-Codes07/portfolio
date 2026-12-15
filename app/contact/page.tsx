@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CopyButton from "../components/CopyButton";
 import Reveal from "../components/Reveal";
+import GlowCard from "../components/GlowCard";
 import { PROFILE } from "../data";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function ContactPage() {
       </Reveal>
 
       <div className="mt-16 grid gap-5 lg:grid-cols-12">
-        <Reveal delay={0.06} className="rounded-2xl border border-rule bg-paper-2 p-7 md:p-10 lg:col-span-7">
+        <Reveal delay={0.06} className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.055] to-white/[0.015] p-7 md:p-10 lg:col-span-7">
           <p className="label text-console-dim">Email</p>
           <ul className="mt-4 divide-y divide-console-rule border-y border-console-rule">
             {PROFILE.emails.map((e) => (
@@ -45,12 +46,12 @@ export default function ContactPage() {
         <Reveal delay={0.12} className="lg:col-span-5">
           <ul className="grid h-full gap-3">
             {LINKS.map((l) => (
-              <li key={l.label}>
+              <GlowCard as="li" key={l.label}>
                 <a
                   href={l.href}
                   target="_blank"
                   rel="noopener"
-                  className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-rule bg-paper-2 px-6 py-5 transition-colors duration-300 hover:border-signal"
+                  className="group flex h-full items-center justify-between gap-4 px-6 py-5"
                 >
                   <span>
                     <span className="display block text-3xl transition-colors group-hover:text-accent">{l.label}</span>
@@ -64,7 +65,7 @@ export default function ContactPage() {
                   </span>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
-              </li>
+              </GlowCard>
             ))}
           </ul>
         </Reveal>

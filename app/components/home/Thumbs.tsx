@@ -1,6 +1,7 @@
 /* Small designed scenes that stand in for screenshots on the work list. */
 
-const frame = "relative h-full w-full overflow-hidden rounded-lg bg-paper-3 ring-1 ring-rule-strong";
+const frame =
+  "relative h-full w-full overflow-hidden bg-[#0b1d36] bg-[radial-gradient(120%_90%_at_85%_0%,rgba(0,85,255,0.45),transparent_60%),radial-gradient(80%_80%_at_0%_100%,rgba(102,178,255,0.18),transparent_60%)]";
 
 export function PlacefyThumb() {
   return (

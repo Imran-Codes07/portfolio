@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -22,6 +21,7 @@ export default function Nav() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -56,16 +56,25 @@ export default function Nav() {
           </span>
         </Link>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-rule bg-paper-2/70 p-1 backdrop-blur-md md:flex">
+        <ul
+          onPointerLeave={() => setHover(null)}
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-rule bg-paper-2/70 p-1 backdrop-blur-md md:flex">
           {LINKS.map((l) => {
             const on = isActive(path, l.href);
             return (
-              <li key={l.href} className="relative">
+              <li key={l.href} className="relative" onPointerEnter={() => setHover(l.href)}>
                 {on ? (
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full bg-paper-3 ring-1 ring-rule-strong"
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
+                  />
+                ) : null}
+                {hover === l.href ? (
+                  <motion.span
+                    layoutId="nav-hover"
+                    className="absolute inset-x-3 -bottom-[5px] h-[2px] rounded-full bg-signal shadow-[0_0_12px_rgba(0,85,255,0.9)]"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 38 }}
                   />
                 ) : null}
                 <Link
@@ -84,16 +93,24 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/contact"
-            className="group hidden items-center gap-3 rounded-full border border-rule-strong bg-paper-2/70 py-1 pr-1 pl-1.5 text-[13px] backdrop-blur-md transition-colors hover:border-accent sm:inline-flex"
-          >
-            <Image src="/portrait.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
-            Start a project
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-signal text-white transition-transform duration-300 group-hover:rotate-[-45deg]">
-              →
-            </span>
-          </Link>
+          <div className="relative hidden sm:block">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3 rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.02] py-1.5 pr-1.5 pl-2 text-[13px] font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-colors hover:border-accent/50"
+            >
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-signal shadow-[0_0_14px_rgba(0,85,255,0.7)]">
+                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="white" strokeWidth="1.4" aria-hidden>
+                  <rect x="2" y="3.5" width="12" height="9" rx="1.5" />
+                  <path d="M2.5 4.5 8 9l5.5-4.5" />
+                </svg>
+              </span>
+              Start a project
+              <span className="grid h-7 w-7 place-items-center rounded-lg border border-white/15 transition-transform duration-300 group-hover:translate-x-0.5">
+                →
+              </span>
+            </Link>
+            <LocalTime />
+          </div>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -170,5 +187,28 @@ export default function Nav() {
         ) : null}
       </AnimatePresence>
     </header>
+  );
+}
+
+/** Muhammad's local time, so visitors know when he is likely to reply. */
+function LocalTime() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const f = () =>
+      setT(
+        new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }).format(new Date()),
+      );
+    const id = setInterval(f, 30_000);
+    const first = setTimeout(f, 0);
+    return () => {
+      clearInterval(id);
+      clearTimeout(first);
+    };
+  }, []);
+  return (
+    <span className="absolute top-full right-1 mt-1.5 flex items-center gap-1.5 text-[11px] whitespace-nowrap text-ink-3">
+      <span className="h-1 w-1 rounded-full bg-live" />
+      {t ? `${t} in Islamabad` : "Islamabad, UTC+5"}
+    </span>
   );
 }
